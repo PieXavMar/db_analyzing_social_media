@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add or Update Social Media Account</h2>
+    <p class="hint">Usernames are unique only within a platform, so the same username can exist on different platforms.</p>
+    <form method="post" class="two-col">
+        <label>Platform
+            <select name="platform_id" required>
+                {% for platform in platforms %}
+                    <option value="{{ platform.platform_id }}">{{ platform.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Username <input name="username" maxlength="40" required></label>
+        <label>Same real person, optional
+            <select name="person_id">
+                <option value="">No person selected</option>
+                {% for person in people %}
+                    <option value="{{ person.person_id }}">#{{ person.person_id }} {{ person.first_name or "" }} {{ person.last_name or "" }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>First name <input name="first_name"></label>
+        <label>Last name <input name="last_name"></label>
+        <label>Country of birth <input name="country_of_birth"></label>
+        <label>Country of residence <input name="country_of_residence"></label>
+        <label>Age <input name="age" type="number" min="0"></label>
+        <label>Gender <input name="gender"></label>
+        <label class="check"><input name="verified" type="checkbox"> Verified user</label>
+        <button type="submit">Save account</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Accounts</h2>
+    <table>
+        <tr><th>Platform</th><th>Username</th><th>Account name</th><th>Linked person</th><th>Verified</th></tr>
+        {% for account in accounts %}
+        <tr>
+            <td>{{ account.platform_name }}</td>
+            <td>{{ account.username }}</td>
+            <td>{{ account.first_name or "" }} {{ account.last_name or "" }}</td>
+            <td>{% if account.person_id %}#{{ account.person_id }} {{ account.person_first or "" }} {{ account.person_last or "" }}{% endif %}</td>
+            <td>{{ "Yes" if account.verified else "No" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

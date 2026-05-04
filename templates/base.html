@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Social Media Analysis DB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Social Media Analysis Database</h1>
+    <p>Local Flask GUI connected to MySQL / MariaDB</p>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('platforms') }}">Platforms</a>
+        <a href="{{ url_for('people') }}">People</a>
+        <a href="{{ url_for('accounts') }}">Accounts</a>
+        <a href="{{ url_for('projects') }}">Projects / Experiments</a>
+        <a href="{{ url_for('fields') }}">Fields</a>
+        <a href="{{ url_for('posts') }}">Posts</a>
+        <a href="{{ url_for('project_posts') }}">Project Posts</a>
+        <a href="{{ url_for('analysis') }}">Analysis</a>
+        <a href="{{ url_for('query_posts') }}">Query Posts</a>
+        <a href="{{ url_for('query_project') }}">Query Project</a>
+    </nav>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <section class="flash">
+                {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+            </section>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

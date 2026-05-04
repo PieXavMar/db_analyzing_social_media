@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Query Project / Experiment</h2>
+    <form method="post">
+        <label>Project
+            <select name="project_id" required>
+                <option value="">Select project</option>
+                {% for p in projects %}
+                    <option value="{{ p.project_id }}" {% if selected_project_id == p.project_id %}selected{% endif %}>{{ p.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Search project</button>
+    </form>
+</section>
+
+{% if project %}
+<section class="card">
+    <h2>{{ project.name }}</h2>
+    <p><strong>Manager:</strong> {{ project.manager_first_name }} {{ project.manager_last_name }}</p>
+    <p><strong>Dates:</strong> {{ project.start_date }} to {{ project.end_date }}</p>
+    <h3>Field Completion Percentages</h3>
+    <table>
+        <tr><th>Field</th><th>Posts with value</th><th>Total posts</th><th>Percentage</th></tr>
+        {% for f in field_percentages %}
+        <tr><td>{{ f.field_name }}</td><td>{{ f.filled }}</td><td>{{ f.total }}</td><td>{{ f.percentage }}%</td></tr>
+        {% endfor %}
+    </table>
+    <h3>Posts and Results</h3>
+    {% for post in posts %}
+        <article class="result">
+            <h4>#{{ post.post_id }} {{ post.platform_name }} / {{ post.username }} / {{ post.posted_at }}</h4>
+            <p>{{ post.text_content }}</p>
+            {% if post.results %}
+                <ul>{% for r in post.results %}<li><strong>{{ r.field_name }}:</strong> {{ r.value }}</li>{% endfor %}</ul>
+            {% else %}
+                <p>No analysis results entered yet.</p>
+            {% endif %}
+        </article>
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

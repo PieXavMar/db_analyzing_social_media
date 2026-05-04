@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add Analysis Fields to a Project</h2>
+    <p class="hint">Field names are unique within each project, so two projects can both have a field called sentiment.</p>
+    <form method="post">
+        <label>Project
+            <select name="project_id" required>
+                {% for project in projects %}
+                    <option value="{{ project.project_id }}">{{ project.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Field names, one per line
+            <textarea name="field_names" required placeholder="political leaning&#10;sentiment&#10;objects mentioned"></textarea>
+        </label>
+        <button type="submit">Save fields</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Existing Fields</h2>
+    <table>
+        <tr><th>Project</th><th>Field</th></tr>
+        {% for field in fields %}
+        <tr><td>{{ field.project_name }}</td><td>{{ field.field_name }}</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

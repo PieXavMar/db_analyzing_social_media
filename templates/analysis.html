@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Enter Analysis Results</h2>
+    <p class="hint">Choose a project, then a post associated with that project. You can leave some fields blank to demonstrate partial results.</p>
+    <form method="get" class="two-col">
+        <label>Project
+            <select name="project_id" required onchange="this.form.submit()">
+                <option value="">Select project</option>
+                {% for project in projects %}
+                    <option value="{{ project.project_id }}" {% if selected_project_id == project.project_id %}selected{% endif %}>{{ project.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Post associated with selected project
+            <select name="post_id">
+                <option value="">Select post</option>
+                {% for post in associated_posts %}
+                    <option value="{{ post.post_id }}" {% if selected_post_id == post.post_id %}selected{% endif %}>#{{ post.post_id }} {{ post.platform_name }} / {{ post.username }} / {{ post.posted_at }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Load fields</button>
+    </form>
+</section>
+
+{% if selected_project_id and selected_post_id %}
+<section class="card">
+    <h2>Enter Analysis Results</h2>
+    <p>You can fill only some fields. Partial results are allowed.</p>
+    <form method="post">
+        <input type="hidden" name="project_id" value="{{ selected_project_id }}">
+        <input type="hidden" name="post_id" value="{{ selected_post_id }}">
+        {% for field in fields %}
+            <label>{{ field.field_name }}
+                <input name="field_{{ field.field_id }}" value="{{ current_values.get(field.field_id, '') }}">
+            </label>
+        {% endfor %}
+        <button type="submit">Save analysis</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

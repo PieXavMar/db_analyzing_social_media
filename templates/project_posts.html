@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Associate Post with Project / Experiment</h2>
+    <p class="hint">A project analyzes only the posts selected here.</p>
+    <form method="post" class="two-col">
+        <label>Project
+            <select name="project_id" required>
+                {% for project in projects %}
+                    <option value="{{ project.project_id }}">{{ project.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Post
+            <select name="post_id" required>
+                {% for post in posts %}
+                    <option value="{{ post.post_id }}">#{{ post.post_id }} {{ post.platform_name }} / {{ post.username }} / {{ post.posted_at }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <button type="submit">Associate</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Project/Post Associations</h2>
+    <table>
+        <tr><th>Project</th><th>Post ID</th><th>Platform</th><th>Username</th><th>Posted</th><th>Preview</th></tr>
+        {% for a in associations %}
+        <tr>
+            <td>{{ a.project_name }}</td>
+            <td>{{ a.post_id }}</td>
+            <td>{{ a.platform_name }}</td>
+            <td>{{ a.username }}</td>
+            <td>{{ a.posted_at }}</td>
+            <td>{{ a.preview }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

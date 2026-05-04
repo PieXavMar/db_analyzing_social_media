@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Query Posts</h2>
+    <p>All filled criteria are combined using AND logic.</p>
+    <form method="post" class="two-col">
+        <label>Social media
+            <select name="platform_id">
+                <option value="">Any</option>
+                {% for platform in platforms %}
+                    <option value="{{ platform.platform_id }}">{{ platform.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Start time <input name="start_time" type="datetime-local"></label>
+        <label>End time <input name="end_time" type="datetime-local"></label>
+        <label>Username <input name="username"></label>
+        <label>Username's media
+            <select name="username_platform_id">
+                <option value="">Required if username is filled</option>
+                {% for platform in platforms %}
+                    <option value="{{ platform.platform_id }}">{{ platform.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Poster first name <input name="poster_first_name"></label>
+        <label>Poster last name <input name="poster_last_name"></label>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+{% if results %}
+<section class="card">
+    <h2>Results</h2>
+    {% for post in results %}
+        <article class="result">
+            <h3>#{{ post.post_id }} {{ post.platform_name }} / {{ post.username }}</h3>
+            <p><strong>Posted:</strong> {{ post.posted_at }}</p>
+            <p>{{ post.text_content }}</p>
+            <p><strong>Experiments/projects:</strong> {{ post.project_names or "None" }}</p>
+        </article>
+    {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

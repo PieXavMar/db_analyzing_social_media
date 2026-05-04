@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add or Update Post</h2>
+    <p class="hint">If the same platform, username, and timestamp already exist, the app updates that post instead of storing a duplicate.</p>
+    <form method="post" class="two-col">
+        <label>Platform
+            <select name="platform_id" required>
+                {% for platform in platforms %}
+                    <option value="{{ platform.platform_id }}">{{ platform.name }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <label>Username <input name="username" maxlength="40" required></label>
+        <label class="wide">Text content
+            <textarea name="text_content" required></textarea>
+        </label>
+        <label>Posted at <input name="posted_at" type="datetime-local" required></label>
+        <label>City <input name="city"></label>
+        <label>State <input name="state"></label>
+        <label>Country <input name="country"></label>
+        <label>Likes <input name="likes" type="number" min="0"></label>
+        <label>Dislikes <input name="dislikes" type="number" min="0"></label>
+        <label class="check"><input name="has_multimedia" type="checkbox"> Contains multimedia</label>
+        <label>Multimedia URL <input name="multimedia_url"></label>
+        <label>Repost of post ID <input name="repost_of_post_id" type="number" min="1"></label>
+        <button type="submit">Save post</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Posts</h2>
+    <table>
+        <tr><th>ID</th><th>Platform</th><th>Username</th><th>Posted</th><th>Preview</th></tr>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.post_id }}</td>
+            <td>{{ post.platform_name }}</td>
+            <td>{{ post.username }}</td>
+            <td>{{ post.posted_at }}</td>
+            <td>{{ post.preview }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

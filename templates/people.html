@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add Person</h2>
+    <form method="post" class="two-col">
+        <label>First name <input name="first_name"></label>
+        <label>Last name <input name="last_name"></label>
+        <label>Country of birth <input name="country_of_birth"></label>
+        <label>Country of residence <input name="country_of_residence"></label>
+        <label>Age <input name="age" type="number" min="0"></label>
+        <label>Gender <input name="gender"></label>
+        <button type="submit">Save person</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>People</h2>
+    <table>
+        <tr><th>ID</th><th>Name</th><th>Residence</th><th>Age</th><th>Gender</th></tr>
+        {% for person in people %}
+        <tr>
+            <td>{{ person.person_id }}</td>
+            <td>{{ person.first_name or "" }} {{ person.last_name or "" }}</td>
+            <td>{{ person.country_of_residence or "" }}</td>
+            <td>{{ person.age or "" }}</td>
+            <td>{{ person.gender or "" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

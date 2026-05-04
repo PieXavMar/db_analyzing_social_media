@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Add Project / Experiment</h2>
+    <p class="hint">This implementation treats each project as the experiment container for analysis fields and results.</p>
+    <form method="post" class="two-col">
+        <label>Project name <input name="name" required></label>
+        <label>Institute name <input name="institute_name" required></label>
+        <label>Manager first name <input name="manager_first_name" required></label>
+        <label>Manager last name <input name="manager_last_name" required></label>
+        <label>Start date <input name="start_date" type="date" required></label>
+        <label>End date <input name="end_date" type="date" required></label>
+        <button type="submit">Save project</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Projects / Experiments</h2>
+    <table>
+        <tr><th>Name</th><th>Manager</th><th>Institute</th><th>Start</th><th>End</th></tr>
+        {% for project in projects %}
+        <tr>
+            <td>{{ project.name }}</td>
+            <td>{{ project.manager_first_name }} {{ project.manager_last_name }}</td>
+            <td>{{ project.institute_name }}</td>
+            <td>{{ project.start_date }}</td>
+            <td>{{ project.end_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card hero">
+    <h2>Dashboard</h2>
+    <p>This application stores social media text posts, poster accounts, real-person account links, projects, project fields, and analysis results through a browser-based GUI.</p>
+    <div class="grid stats">
+        <div><strong>{{ counts.platforms }}</strong><span>Platforms</span></div>
+        <div><strong>{{ counts.people }}</strong><span>People</span></div>
+        <div><strong>{{ counts.accounts }}</strong><span>Accounts</span></div>
+        <div><strong>{{ counts.posts }}</strong><span>Posts</span></div>
+        <div><strong>{{ counts.projects }}</strong><span>Projects</span></div>
+        <div><strong>{{ counts.results }}</strong><span>Analysis values</span></div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Suggested Demo Flow</h2>
+    <ol class="demo-list">
+        <li>Show that MySQL is the backend and the browser is the GUI.</li>
+        <li>Show platforms, people, and accounts, especially one person linked to multiple accounts.</li>
+        <li>Show posts, including optional metadata and a repost example.</li>
+        <li>Show projects, fields, project/post associations, and partial analysis results.</li>
+        <li>Finish with Query Posts and Query Project to prove retrieval works.</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>Recent Posts</h2>
+    <table>
+        <tr><th>ID</th><th>Platform</th><th>Username</th><th>Posted</th><th>Preview</th></tr>
+        {% for post in recent_posts %}
+        <tr><td>{{ post.post_id }}</td><td>{{ post.platform_name }}</td><td>{{ post.username }}</td><td>{{ post.posted_at }}</td><td>{{ post.preview }}</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

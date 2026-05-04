@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Setup Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+    <section class="card">
+        <h1>Setup Error</h1>
+        <p>{{ message }}</p>
+        {% if detail %}<pre>{{ detail }}</pre>{% endif %}
+        <p>Check the README setup steps, then restart the app.</p>
+    </section>
+</main>
+</body>
+</html>
